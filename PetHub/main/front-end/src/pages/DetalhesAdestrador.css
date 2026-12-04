@@ -1,0 +1,371 @@
+/* DetalhesAdestrador.css - Design Épico */
+.detalhes-adestrador {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 32px;
+  font-family: "Inter", sans-serif;
+  position: relative;
+}
+
+.detalhes-adestrador::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  border-radius: var(--radius-full);
+  opacity: 0.8;
+  animation: expandLine 1s ease-out;
+}
+
+.perfil-header {
+  display: flex;
+  gap: 40px;
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  padding: 50px;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-2xl);
+  margin-bottom: 40px;
+  align-items: flex-start;
+  border: 1px solid rgba(255, 102, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.8s ease-out;
+}
+
+.perfil-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  opacity: 0.8;
+}
+
+.avatar-container {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.avatar-grande {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--green);
+  box-shadow: var(--shadow-xl);
+  transition: all 0.4s var(--ease);
+  animation: bounceIn 0.8s ease-out 0.2s both;
+}
+
+.avatar-grande:hover {
+  transform: scale(1.05);
+  border-color: var(--orange);
+}
+
+.info-principal {
+  flex: 1;
+}
+
+.info-principal h1 {
+  margin: 0 0 16px 0;
+  font-size: 3rem;
+  color: var(--dark);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rating-principal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.star-filled {
+  color: #fbbf24;
+  font-size: 1.2rem;
+}
+
+.nota {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.total-avaliacoes {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.info-basica {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-weight: 500;
+}
+
+.btn-agendar {
+  background: linear-gradient(135deg, #ff6b35, #ffa500);
+  color: white;
+  padding: 12px 30px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.btn-agendar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 53, 0.4);
+}
+
+.secao-especialidades,
+.secao-sobre,
+.secao-certificacoes,
+.secao-disponibilidade,
+.secao-avaliacoes {
+  background: white;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  margin-bottom: 25px;
+}
+
+.secao-especialidades h2,
+.secao-sobre h2,
+.secao-certificacoes h2,
+.secao-disponibilidade h2,
+.secao-avaliacoes h2 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.especialidades-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tag-especialidade-grande {
+  background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+  color: #008c76;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.secao-sobre p {
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.lista-certificacoes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lista-certificacoes li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+  color: #555;
+  position: relative;
+  padding-left: 20px;
+}
+
+.lista-certificacoes li:before {
+  content: "✓";
+  color: #00bfa5;
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+.lista-certificacoes li:last-child {
+  border-bottom: none;
+}
+
+.disponibilidade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.dia-horarios {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.dia-horarios h4 {
+  margin: 0 0 10px 0;
+  color: #333;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+
+.horario {
+  background: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  margin: 5px 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.avaliacoes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.avaliacao-card {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 4px solid #00bfa5;
+}
+
+.avaliacao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nome-cliente {
+  font-weight: 600;
+  color: #333;
+}
+
+.rating-avaliacao {
+  display: flex;
+  gap: 2px;
+}
+
+.star-empty {
+  color: #e5e7eb;
+  font-size: 1.2rem;
+}
+
+.data-avaliacao {
+  color: #666;
+  font-size: 0.8rem;
+}
+
+.comentario-avaliacao {
+  margin: 10px 0 0 0;
+  color: #555;
+  line-height: 1.5;
+  font-style: italic;
+}
+
+.aspectos-avaliacao {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.aspecto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.mini-rating {
+  display: flex;
+  gap: 1px;
+}
+
+.star-mini-filled {
+  color: #ffd700;
+  font-size: 0.7rem;
+}
+
+.star-mini-empty {
+  color: #ddd;
+  font-size: 0.7rem;
+}
+
+.loading,
+.erro-message {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.1rem;
+}
+
+.erro-message {
+  background: linear-gradient(135deg, #ff6b35, #ff4444);
+  color: white;
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 500px;
+}
+
+@media (max-width: 768px) {
+  .detalhes-adestrador {
+    padding: 0 15px;
+    margin: 20px auto;
+  }
+
+  .perfil-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .info-basica {
+    justify-content: center;
+  }
+
+  .disponibilidade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .avaliacao-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .secao-especialidades,
+  .secao-sobre,
+  .secao-certificacoes,
+  .secao-disponibilidade,
+  .secao-avaliacoes {
+    padding: 20px;
+  }
+}

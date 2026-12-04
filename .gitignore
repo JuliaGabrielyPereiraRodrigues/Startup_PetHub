@@ -1,0 +1,19 @@
+# Dependências e builds
+node_modules/
+dist/
+build/
+coverage/
+
+# Variáveis de ambiente (nunca versionar valores reais)
+.env
+.env.*
+!.env.example
+
+# Arquivos enviados em runtime
+uploads/
+
+# Logs e arquivos de sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

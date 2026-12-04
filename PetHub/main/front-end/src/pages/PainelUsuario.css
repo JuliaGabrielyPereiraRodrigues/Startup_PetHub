@@ -1,0 +1,573 @@
+/* PainelUsuario.css - Design Épico */
+.painel-usuario {
+  max-width: 1400px;
+  margin: 60px auto;
+  padding: 0 32px;
+  font-family: "Inter", sans-serif;
+  position: relative;
+}
+
+.painel-usuario::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 8px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  border-radius: var(--radius-full);
+  opacity: 0.8;
+  animation: expandLine 1.2s ease-out;
+}
+
+.painel-header {
+  text-align: center;
+  margin-bottom: 60px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.painel-header h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.painel-header p {
+  font-size: 1.3rem;
+  color: var(--gray);
+  margin: 0;
+  font-weight: 600;
+}
+
+.estatisticas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+.card-estatistica {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  padding: 40px;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: all 0.4s var(--ease);
+  border: 1px solid rgba(255, 102, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out calc(var(--delay, 0) * 0.1s) both;
+}
+
+.card-estatistica::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  opacity: 0.8;
+}
+
+.card-estatistica:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-2xl);
+  border-color: rgba(0, 204, 102, 0.4);
+}
+
+.stat-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green), var(--orange));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+  animation: bounceIn 0.6s ease-out 0.2s both;
+}
+
+.stat-icon::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.stat-icon.pendente {
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+}
+.stat-icon.hoje {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+.stat-icon.avaliacao {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+.stat-icon.produtos {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+}
+.stat-icon.servicos {
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+.stat-icon.cupons {
+  background: linear-gradient(135deg, #ec4899, #db2777);
+}
+.stat-icon.pets {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+}
+.stat-icon.pedidos {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.stat-info h3 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin: 0;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+}
+
+.stat-info p {
+  margin: 8px 0 0 0;
+  color: var(--gray);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.acoes-rapidas {
+  margin-bottom: 60px;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.acoes-rapidas h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: var(--dark);
+  font-weight: 800;
+  text-align: center;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.acoes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 32px;
+}
+
+.card-acao {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  padding: 40px 32px;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(0, 204, 102, 0.3);
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out calc(var(--delay, 0) * 0.15s) both;
+  text-decoration: none;
+  color: inherit;
+  text-align: center;
+}
+
+.card-acao::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, var(--orange), transparent 70%);
+  opacity: 0.1;
+  animation: rotate 15s linear infinite;
+}
+
+.card-acao:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-2xl);
+  border-color: var(--orange);
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-acao svg {
+  font-size: 3rem;
+  color: var(--green);
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s var(--ease);
+}
+
+.card-acao:hover svg {
+  color: var(--orange);
+  transform: scale(1.1);
+}
+
+.card-acao h3 {
+  margin: 0 0 16px 0;
+  color: var(--dark);
+  font-size: 1.4rem;
+  font-weight: 800;
+  position: relative;
+  z-index: 1;
+}
+
+.card-acao p {
+  margin: 0;
+  color: var(--gray);
+  line-height: 1.6;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.agendamentos-recentes {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  padding: 40px;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 102, 0, 0.3);
+  animation: slideUp 0.8s ease-out 0.6s both;
+}
+
+.secao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.secao-header h2 {
+  margin: 0;
+  color: var(--dark);
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ver-todos-link {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s var(--ease);
+  padding: 12px 20px;
+  border-radius: var(--radius-lg);
+  background: rgba(0, 204, 102, 0.1);
+}
+
+.ver-todos-link:hover {
+  color: #008c76;
+  text-decoration: underline;
+}
+
+.lista-agendamentos-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.card-agendamento-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border-left: 4px solid #00bfa5;
+  transition: all 0.3s ease;
+}
+
+.card-agendamento-resumo:hover {
+  background: #e9ecef;
+  transform: translateX(5px);
+}
+
+.agendamento-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.agendamento-titulo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.agendamento-titulo svg {
+  color: #00bfa5;
+  font-size: 1.5rem;
+}
+
+.agendamento-titulo h4 {
+  margin: 0 0 5px 0;
+  color: #333;
+}
+
+.agendamento-titulo p {
+  margin: 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.status-badge-pequeno {
+  padding: 4px 12px;
+  border-radius: 15px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.btn-chat-pequeno {
+  background: #00bfa5;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-chat-pequeno:hover {
+  background: #008c76;
+  transform: scale(1.1);
+}
+
+/* Lista de agendamentos */
+.lista-agendamentos-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-agendamento-resumo {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(0, 204, 102, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s var(--ease);
+}
+
+.card-agendamento-resumo:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--orange);
+}
+
+.agendamento-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+.agendamento-titulo svg {
+  color: var(--green);
+  font-size: 1.8rem;
+}
+
+.agendamento-titulo h4 {
+  margin: 0 0 8px 0;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.agendamento-titulo p {
+  margin: 0;
+  color: var(--gray);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.status-badge-pequeno {
+  padding: 6px 16px;
+  border-radius: var(--radius-full);
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: linear-gradient(135deg, var(--green), var(--orange));
+}
+
+.btn-chat-pequeno {
+  background: linear-gradient(135deg, var(--green), var(--orange));
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  transition: all 0.3s var(--ease);
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-chat-pequeno:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.sem-agendamentos {
+  text-align: center;
+  padding: 60px 32px;
+  color: var(--gray);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.sem-agendamentos svg {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: var(--gray-light);
+}
+
+.sem-agendamentos p {
+  font-size: 1.2rem;
+  margin-bottom: 24px;
+  font-weight: 600;
+}
+
+.btn-primary-user {
+  background: linear-gradient(135deg, var(--green), var(--orange));
+  color: white;
+  padding: 16px 40px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  transition: all 0.4s var(--ease);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary-user:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2xl);
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: var(--green);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.loading::after {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--green);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 16px;
+  vertical-align: middle;
+}
+
+.erro-message {
+  background: rgba(239, 68, 68, 0.1);
+  backdrop-filter: blur(8px);
+  color: #dc2626;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin: 24px 0;
+  text-align: center;
+  font-weight: 600;
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .painel-usuario {
+    padding: 0 20px;
+    margin: 40px auto;
+  }
+
+  .painel-header h1 {
+    font-size: 2.8rem;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .estatisticas-grid,
+  .acoes-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-agendamento-resumo {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .agendamento-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .secao-header {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .painel-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .card-estatistica,
+  .card-acao {
+    padding: 24px 20px;
+  }
+
+  .agendamentos-recentes {
+    padding: 24px;
+  }
+}

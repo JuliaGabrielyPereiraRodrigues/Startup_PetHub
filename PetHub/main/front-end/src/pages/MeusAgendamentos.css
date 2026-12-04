@@ -1,0 +1,580 @@
+/* MeusAgendamentos.css - Design Épico */
+.meus-agendamentos {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 32px;
+  font-family: "Inter", sans-serif;
+  position: relative;
+}
+
+.meus-agendamentos::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  border-radius: var(--radius-full);
+  opacity: 0.8;
+  animation: expandLine 1s ease-out;
+}
+
+.header-agendamentos {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+  gap: 32px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.header-agendamentos h2 {
+  font-size: 3.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.filtro-status {
+  padding: 16px 24px;
+  border: 2px solid rgba(0, 204, 102, 0.3);
+  border-radius: var(--radius-lg);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s var(--ease);
+  box-shadow: var(--shadow-md);
+}
+
+.filtro-status:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.15);
+}
+
+.lista-agendamentos {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.card-agendamento {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  border-radius: var(--radius-2xl);
+  padding: 40px;
+  box-shadow: var(--shadow-xl);
+  border: 1px solid rgba(255, 102, 0, 0.3);
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out calc(var(--delay, 0) * 0.1s) both;
+}
+
+.card-agendamento::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  opacity: 0.8;
+}
+
+.card-agendamento:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2xl);
+  border-color: rgba(0, 204, 102, 0.4);
+}
+
+.agendamento-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.cao-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray);
+  font-weight: 600;
+}
+
+.status-badge {
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.agendamento-detalhes {
+  margin-bottom: 32px;
+}
+
+.detalhe-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  color: var(--gray);
+  font-weight: 600;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(4px);
+  transition: all 0.3s var(--ease);
+}
+
+.detalhe-item:hover {
+  background: rgba(255, 102, 0, 0.1);
+  transform: translateX(4px);
+}
+
+.servico-info {
+  background: var(--glass);
+  backdrop-filter: blur(8px);
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(0, 204, 102, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.servico-info::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, var(--green), transparent 70%);
+  opacity: 0.1;
+  animation: rotate 15s linear infinite;
+}
+
+.servico-info p {
+  margin: 8px 0;
+  color: var(--gray);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.descricao-servico {
+  background: rgba(0, 204, 102, 0.1);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin: 20px 0;
+  border: 1px solid rgba(0, 204, 102, 0.3);
+}
+
+.descricao-servico p {
+  margin: 0;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.acoes-agendamento {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.btn-chat,
+.btn-confirmar,
+.btn-cancelar,
+.btn-iniciar,
+.btn-concluir,
+.btn-avaliar {
+  padding: 12px 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-chat,
+.btn-confirmar,
+.btn-cancelar,
+.btn-iniciar,
+.btn-concluir,
+.btn-avaliar {
+  background: linear-gradient(135deg, var(--green), var(--orange));
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-chat::before,
+.btn-confirmar::before,
+.btn-cancelar::before,
+.btn-iniciar::before,
+.btn-concluir::before,
+.btn-avaliar::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.6s ease;
+}
+
+.btn-chat:hover,
+.btn-confirmar:hover,
+.btn-iniciar:hover,
+.btn-concluir:hover,
+.btn-avaliar:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-chat:hover::before,
+.btn-confirmar:hover::before,
+.btn-iniciar:hover::before,
+.btn-concluir:hover::before,
+.btn-avaliar:hover::before {
+  width: 200px;
+  height: 200px;
+}
+
+.btn-cancelar {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.btn-cancelar:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+}
+
+.acoes-adestrador {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.relatorio-sessao {
+  background: rgba(255, 165, 0, 0.1);
+  backdrop-filter: blur(8px);
+  padding: 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 165, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.relatorio-sessao::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: -30px;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, var(--orange), transparent 70%);
+  opacity: 0.2;
+  animation: rotate 10s linear infinite;
+}
+
+.relatorio-sessao h4 {
+  margin: 0 0 16px 0;
+  color: var(--orange);
+  font-weight: 800;
+  font-size: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.relatorio-sessao p {
+  margin: 0;
+  color: var(--dark);
+  line-height: 1.6;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+.sem-agendamentos {
+  text-align: center;
+  padding: 80px 32px;
+  color: var(--gray);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.sem-agendamentos p {
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+  font-weight: 600;
+}
+
+.btn-buscar {
+  background: linear-gradient(135deg, var(--green), var(--orange));
+  color: white;
+  padding: 16px 40px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-buscar:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2xl);
+}
+
+.loading {
+  text-align: center;
+  padding: 80px;
+  color: var(--green);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+/* Tabs (Agendamentos / Cães / Perfil) */
+.tabs-agendamentos {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tab-btn {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f6f9f8;
+  border: 1px solid #e6f1ee;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.tab-btn.active {
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 140, 118, 0.12);
+}
+
+.lista-caes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.card-cao {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(20, 30, 50, 0.06);
+  border: 1px solid #f1f1f1;
+}
+
+.cao-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.cao-body {
+  color: #555;
+}
+
+.servicos-list ul {
+  margin: 8px 0 0 16px;
+}
+
+.perfil-usuario {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(20, 30, 50, 0.06);
+  max-width: 720px;
+}
+
+.btn-editar {
+  background: linear-gradient(90deg, var(--green), var(--orange));
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+
+.loading::after {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--green);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 20px;
+  vertical-align: middle;
+}
+
+.erro-message {
+  background: rgba(239, 68, 68, 0.1);
+  backdrop-filter: blur(8px);
+  color: #dc2626;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin: 24px 0;
+  text-align: center;
+  font-weight: 600;
+  animation: slideUp 0.4s ease-out;
+}
+
+/* Status específicos */
+.status-badge.confirmado {
+  background: linear-gradient(135deg, var(--green), #22c55e);
+}
+
+.status-badge.pendente {
+  background: linear-gradient(135deg, #f59e0b, #eab308);
+}
+
+.status-badge.em-andamento {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.status-badge.concluido {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.status-badge.cancelado {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .meus-agendamentos {
+    padding: 0 20px;
+    margin: 40px auto;
+  }
+
+  .header-agendamentos h2 {
+    font-size: 2.5rem;
+  }
+
+  .card-agendamento {
+    padding: 24px;
+  }
+
+  .agendamento-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .acoes-agendamento,
+  .acoes-adestrador {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-agendamentos h2 {
+    font-size: 2rem;
+  }
+
+  .card-agendamento {
+    padding: 20px;
+  }
+
+  .btn-chat,
+  .btn-confirmar,
+  .btn-cancelar,
+  .btn-iniciar,
+  .btn-concluir,
+  .btn-avaliar {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .meus-agendamentos {
+    padding: 0 15px;
+    margin: 20px auto;
+  }
+
+  .header-agendamentos {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-agendamentos h2 {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  .agendamento-header {
+    flex-direction: column;
+  }
+
+  .acoes-agendamento {
+    flex-direction: column;
+  }
+
+  .acoes-adestrador {
+    flex-direction: column;
+  }
+
+  .card-agendamento {
+    padding: 20px;
+  }
+}

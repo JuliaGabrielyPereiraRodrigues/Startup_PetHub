@@ -1,0 +1,490 @@
+/* Agendamento.css - Design Incrível */
+.agendamento-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 0 32px;
+  font-family: "Inter", sans-serif;
+  position: relative;
+}
+
+.agendamento-container::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 6px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  border-radius: var(--radius-full);
+  opacity: 0.8;
+}
+
+.agendamento-container h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 50px;
+  margin-top: 40px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.adestrador-resumo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 102, 0, 0.3);
+  box-shadow: var(--shadow-xl);
+  margin-bottom: 40px;
+  transition: all 0.4s var(--ease);
+  animation: slideUp 0.6s ease-out 0.2s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.adestrador-resumo::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--orange), var(--green));
+  opacity: 0.8;
+}
+
+.adestrador-resumo:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2xl);
+  border-color: rgba(0, 204, 102, 0.4);
+}
+
+.avatar-pequeno {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--green);
+  box-shadow: var(--shadow-lg);
+  transition: all 0.4s var(--ease);
+  animation: bounceIn 0.6s ease-out 0.4s both;
+}
+
+.avatar-pequeno:hover {
+  transform: scale(1.1);
+  border-color: var(--orange);
+}
+
+.adestrador-resumo h3 {
+  margin: 0 0 8px 0;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.adestrador-resumo p {
+  margin: 4px 0;
+  color: var(--gray);
+  font-size: 0.95rem;
+}
+
+.form-agendamento {
+  background: var(--glass);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: var(--radius-2xl);
+  border: 1px solid rgba(255, 102, 0, 0.2);
+  box-shadow: var(--shadow-2xl);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.8s ease-out 0.4s both;
+}
+
+.form-agendamento::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, var(--orange), transparent 70%);
+  opacity: 0.1;
+  animation: rotate 15s linear infinite;
+}
+
+.form-agendamento fieldset {
+  border: 2px solid rgba(0, 204, 102, 0.3);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  margin-bottom: 32px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s var(--ease);
+}
+
+.form-agendamento fieldset:hover {
+  border-color: rgba(255, 102, 0, 0.4);
+  transform: translateY(-2px);
+}
+
+.form-agendamento legend {
+  font-weight: 800;
+  color: var(--dark);
+  padding: 8px 20px;
+  font-size: 1.2rem;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.01em;
+}
+
+.form-agendamento label {
+  display: block;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 12px;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  position: relative;
+  padding-left: 16px;
+}
+
+.form-agendamento label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 16px;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  border-radius: 2px;
+}
+
+.form-agendamento input,
+.form-agendamento select,
+.form-agendamento textarea {
+  width: 100%;
+  padding: 16px 20px;
+  border: 2px solid rgba(0, 204, 102, 0.3);
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-family: "Inter", sans-serif;
+  transition: all 0.3s var(--ease);
+  background: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+  box-sizing: border-box;
+  backdrop-filter: blur(4px);
+}
+
+.form-agendamento input:focus,
+.form-agendamento select:focus,
+.form-agendamento textarea:focus {
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.15);
+  transform: translateY(-2px);
+  background: white;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.problemas-comportamentais {
+  margin-bottom: 32px;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(0, 204, 102, 0.3);
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+}
+
+.checkbox-label::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 102, 0, 0.1),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.checkbox-label:hover {
+  border-color: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  background: white;
+}
+
+.checkbox-label:hover::before {
+  left: 100%;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  margin-bottom: 0;
+  accent-color: var(--green);
+  transform: scale(1.2);
+}
+
+.resumo-preco {
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  padding: 32px;
+  border-radius: var(--radius-xl);
+  margin: 40px 0;
+  text-align: center;
+  border: 1px solid rgba(0, 204, 102, 0.3);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.6s ease-out 0.6s both;
+}
+
+.resumo-preco::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: conic-gradient(
+    from 0deg,
+    var(--green),
+    var(--orange),
+    var(--green)
+  );
+  opacity: 0.1;
+  animation: rotate 20s linear infinite;
+}
+
+.resumo-preco > * {
+  position: relative;
+  z-index: 1;
+}
+
+.resumo-preco h3 {
+  margin: 0 0 20px 0;
+  color: var(--dark);
+  font-weight: 800;
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, var(--orange), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.resumo-preco p {
+  margin: 8px 0;
+  color: var(--gray);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.resumo-preco strong {
+  font-size: 1.6rem;
+  color: var(--dark);
+  font-weight: 900;
+}
+
+.btn-agendar-sessao {
+  width: 100%;
+  background: linear-gradient(135deg, var(--green), var(--orange));
+  color: white;
+  border: none;
+  padding: 20px 32px;
+  border-radius: var(--radius-lg);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.4s var(--ease);
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: -0.01em;
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-agendar-sessao::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.6s ease;
+}
+
+.btn-agendar-sessao:hover:not(:disabled) {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-2xl);
+}
+
+.btn-agendar-sessao:hover:not(:disabled)::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-agendar-sessao:disabled {
+  background: var(--gray-light);
+  cursor: not-allowed;
+  transform: none;
+  color: var(--gray);
+}
+
+.erro-message {
+  background: rgba(239, 68, 68, 0.1);
+  backdrop-filter: blur(8px);
+  color: #dc2626;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin: 24px 0;
+  text-align: center;
+  font-weight: 600;
+  animation: slideUp 0.4s ease-out;
+}
+
+.sucesso-message {
+  background: rgba(34, 197, 94, 0.1);
+  backdrop-filter: blur(8px);
+  color: #16a34a;
+  border: 2px solid rgba(34, 197, 94, 0.3);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  margin: 24px 0;
+  text-align: center;
+  font-weight: 600;
+  animation: slideUp 0.4s ease-out;
+}
+
+.loading {
+  text-align: center;
+  padding: 60px;
+  color: var(--green);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.loading::after {
+  content: "";
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--green);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 16px;
+  vertical-align: middle;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .agendamento-container {
+    padding: 0 20px;
+    margin: 40px auto;
+  }
+
+  .agendamento-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 32px;
+  }
+
+  .form-agendamento {
+    padding: 24px;
+  }
+
+  .form-agendamento fieldset {
+    padding: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .checkbox-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .adestrador-resumo {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .avatar-pequeno {
+    width: 70px;
+    height: 70px;
+  }
+
+  .btn-agendar-sessao {
+    padding: 18px 24px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .agendamento-container {
+    padding: 0 16px;
+    margin: 20px auto;
+  }
+
+  .agendamento-container h2 {
+    font-size: 1.8rem;
+  }
+
+  .form-agendamento {
+    padding: 20px;
+  }
+
+  .checkbox-label {
+    padding: 12px 16px;
+  }
+}
